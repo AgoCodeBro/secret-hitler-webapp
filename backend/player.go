@@ -14,3 +14,7 @@ type Player struct {
 	name string
 	role Role
 }
+
+func NewPlayer(id int, name string) Player {
+	return Player{id: id, name: name, role: NoRole}
+}

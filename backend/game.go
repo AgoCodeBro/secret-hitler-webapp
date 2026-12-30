@@ -12,12 +12,27 @@ const (
 )
 
 type Game struct {
-	players []Player
-	state   State
+	players             []Player
+	state               State
+	currentPresident    *Player
+	currentChancellor   *Player
+	previousPresident   *Player
+	previousChancellor  *Player
+	candidatePresident  *Player
+	candidateChancellor *Player
 }
 
 func NewGame(players []Player, seed int) *Game {
-	g := &Game{players: players, state: Waiting}
+	g := &Game{
+		players:             players,
+		state:               Waiting,
+		currentPresident:    nil,
+		currentChancellor:   nil,
+		previousPresident:   nil,
+		previousChancellor:  nil,
+		candidatePresident:  nil,
+		candidateChancellor: nil,
+	}
 
 	rng := rand.New(rand.NewPCG(uint64(seed), 0))
 
@@ -35,3 +50,26 @@ func NewGame(players []Player, seed int) *Game {
 
 	return g
 }
+
+func (g *Game) findPlayerById(id int) (Player, error) {
+	for _, p := range g.players {
+		if p.id == id {
+			return p, nil
+		}
+	}
+	return Player{}, error("not found")
+}
+
+func (g *Game) nominateChancellor(presidentID, chancellorID int) error {
+	if presidentID != g.candidatePresident.id {
+		return error("only candidate president can nominate a chancellor")
+	}
+	
+	g.candidateChancellor, err = g.findPlayerById(chancellorID)
+	if err != nil {
+		return err
+	}
+
+	
+
+	

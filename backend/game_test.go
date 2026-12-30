@@ -49,6 +49,22 @@ func TestGameRolesAreRandom(t *testing.T) {
 	}
 }
 
+func TestNominateChancellor(t *testing.T) {
+	g := NewGame(sevenPlayers(), 0)
+	if g.candidateChancellor != nil {
+		t.Errorf("expected no candidate chancellor")
+	}
+	if g.candidatePresident != &g.players[0] {
+		t.Errorf("expected candidate president to be %v", g.players[0])
+	}
+
+	g.nominateChancellor(0, 3)
+	if g.candidateChancellor != &g.players[3] {
+		t.Errorf("expected candidate chancellor to be %v", g.players[3])
+	}
+
+}
+
 func sevenPlayers() []Player {
 	return []Player{
 		{id: 1, name: "A", role: NoRole},
