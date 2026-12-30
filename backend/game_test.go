@@ -3,8 +3,7 @@ package game
 import "testing"
 
 func TestCreateGame(t *testing.T) {
-	var g Game
-	g.Start(_sevenPlayers())
+	g := NewGame(sevenPlayers(), 0)
 
 	expectedFascistCount := 2
 	expectedLiberalCount := 4
@@ -42,7 +41,15 @@ func TestCreateGame(t *testing.T) {
 
 }
 
-func _sevenPlayers() []Player {
+func TestGameRolesAreRandom(t *testing.T) {
+	g1 := NewGame(sevenPlayers(), 0)
+	g2 := NewGame(sevenPlayers(), 1)
+	if g1.players[0].role == g2.players[0].role {
+		t.Errorf("expected different roles")
+	}
+}
+
+func sevenPlayers() []Player {
 	return []Player{
 		{id: 1, name: "A", role: NoRole},
 		{id: 2, name: "B", role: NoRole},
