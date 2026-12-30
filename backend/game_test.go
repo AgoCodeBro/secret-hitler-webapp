@@ -3,11 +3,8 @@ package game
 import "testing"
 
 func TestCreateGame(t *testing.T) {
-	got := Start(_sevenPlayers())
-
-	if got == nil {
-		t.Errorf("game not created")
-	}
+	var g Game
+	g.Start(_sevenPlayers())
 
 	expectedFascistCount := 2
 	expectedLiberalCount := 4
@@ -17,7 +14,7 @@ func TestCreateGame(t *testing.T) {
 	var liberalCount int
 	var hitlerCount int
 
-	for _, player := range got.players {
+	for _, player := range g.players {
 		if player.role == Liberal {
 			liberalCount++
 		} else if player.role == Fascist {
@@ -37,6 +34,10 @@ func TestCreateGame(t *testing.T) {
 	}
 	if hitlerCount != expectedHitlerCount {
 		t.Errorf("expected %d hitlers, got %d", expectedHitlerCount, hitlerCount)
+	}
+
+	if g.state != Election {
+		t.Errorf("expected election state")
 	}
 
 }
